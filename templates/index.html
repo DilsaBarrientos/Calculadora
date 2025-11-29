@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Calculadora</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align:center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 48%;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            background:#007bff;
+            color:white;
+            border-radius: 6px;
+            cursor:pointer;
+        }
+        button:hover {
+            background:#0056b3;
+        }
+        .resultado {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Mini Calculadora</h2>
+
+    <input id="x" type="number" placeholder="Número 1">
+    <input id="y" type="number" placeholder="Número 2">
+
+    <div>
+        <button onclick="calcular('suma')">+</button>
+        <button onclick="calcular('resta')">-</button>
+        <button onclick="calcular('mul')">×</button>
+        <button onclick="calcular('div')">÷</button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+    function calcular(op) {
+        let x = document.getElementById("x").value;
+        let y = document.getElementById("y").value;
+
+        fetch(`/operar?x=${x}&y=${y}&op=${op}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.resultado !== undefined) {
+                    document.getElementById("resultado").innerText =
+                        "Resultado: " + data.resultado;
+                } else {
+                    document.getElementById("resultado").innerText =
+                        "Error: " + data.error;
+                }
+            });
+    }
+</script>
+
+</div>
+
+</body>
+</html>
+
