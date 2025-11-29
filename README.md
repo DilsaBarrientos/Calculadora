@@ -45,16 +45,10 @@ Abrir en el navegador:
 
 1.  Descargar la imagen:
 
-```{=html}
-<!-- -->
-```
     docker pull dbarrientosc/calculadora-docker:v2
 
 2.  Ejecutar el contenedor:
 
-```{=html}
-<!-- -->
-```
     docker run -d -p 3000:3000 dbarrientosc/calculadora-docker:v2
 
 Abrir en el navegador:
@@ -65,16 +59,10 @@ Abrir en el navegador:
 
 1.  Construir la imagen:
 
-```{=html}
-<!-- -->
-```
     docker build -t calculadora-docker:v2 .
 
 2.  Ejecutar:
 
-```{=html}
-<!-- -->
-```
     docker run -d -p 3000:3000 calculadora-docker:v2
 
 ## Actualizar versión en Docker Hub
